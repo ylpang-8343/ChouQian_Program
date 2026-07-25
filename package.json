@@ -1,0 +1,13 @@
+{
+  "name": "chouqian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "自定义抽签系统（无放回抽签，抽中即从签池移除）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

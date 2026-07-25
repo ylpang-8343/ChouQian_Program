@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抽签系统</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1 id="appTitle">抽签</h1>
+  <nav class="tabs">
+    <button class="tab is-active" data-view="draw">抽签</button>
+    <button class="tab" data-view="admin">管理</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============================ 抽签 ============================ -->
+  <section id="view-draw" class="view">
+    <div class="stat-row">
+      <div class="stat"><span class="stat-num" id="statRemaining">0</span><span class="stat-label">剩余</span></div>
+      <div class="stat"><span class="stat-num" id="statDrawn">0</span><span class="stat-label">已抽</span></div>
+      <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">总数</span></div>
+    </div>
+
+    <div class="card draw-card">
+      <div id="reel" class="reel"><span class="reel-text">准备好了</span></div>
+      <div class="draw-form">
+        <input id="drawerName" type="text" placeholder="输入你的名字" maxlength="40" autocomplete="off">
+        <button id="drawBtn" class="btn btn-primary btn-lg">抽 签</button>
+      </div>
+      <p id="drawHint" class="hint"></p>
+    </div>
+
+    <div class="card">
+      <h2>最近结果</h2>
+      <ul id="recentList" class="record-list"></ul>
+    </div>
+  </section>
+
+  <!-- ============================ 管理 ============================ -->
+  <section id="view-admin" class="view is-hidden">
+    <div class="card">
+      <h2>基本设置</h2>
+      <div class="field">
+        <label for="titleInput">标题</label>
+        <input id="titleInput" type="text" maxlength="60" placeholder="抽签">
+      </div>
+      <label class="switch">
+        <input id="allowRepeat" type="checkbox">
+        <span>允许同一个人重复抽签</span>
+      </label>
+      <div class="actions"><button id="saveSettings" class="btn">保存设置</button></div>
+    </div>
+
+    <div class="card">
+      <h2>添加签</h2>
+      <p class="hint">一行一个。想放多份写成 <code>一等奖*3</code> 或 <code>一等奖 x3</code>。</p>
+      <textarea id="optionsInput" rows="6" placeholder="一等奖*1&#10;二等奖*2&#10;三等奖*5&#10;谢谢参与*10"></textarea>
+      <div class="actions"><button id="addOptions" class="btn btn-primary">添加到签池</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>签池 <span id="poolCount" class="pill">0</span></h2>
+      </div>
+      <ul id="poolList" class="chip-list"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>抽签记录 <span id="recordCount" class="pill">0</span></h2>
+        <div class="btn-row">
+          <a class="btn btn-sm" href="/api/export.csv">导出 CSV</a>
+          <a class="btn btn-sm" href="/api/export">备份 JSON</a>
+          <button id="importBtn" class="btn btn-sm">恢复备份</button>
+          <input id="importFile" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="records">
+          <thead><tr><th>#</th><th>抽签人</th><th>抽到</th><th>时间</th><th></th></tr></thead>
+          <tbody id="recordBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card danger">
+      <h2>危险操作</h2>
+      <div class="btn-row">
+        <button class="btn btn-danger" data-reset="records">清空记录（签放回签池）</button>
+        <button class="btn btn-danger" data-reset="pool">清空签池</button>
+        <button class="btn btn-danger" data-reset="all">全部清空</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
